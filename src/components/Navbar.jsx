@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-
+import { BuscaAgendamentos } from './BuscaAgendamentos';
 
 // renderiza a barra superior comum do app
 export function Navbar() {
@@ -25,17 +25,8 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* 2. Campo de Busca (Escondido no celular < 640px | Visível a partir de sm:) */}
-        <div className="flex-1 max-w-md hidden sm:block">
-          <div className="relative flex items-center">
-            <span className="absolute left-3 text-on-surface-variant text-sm">🔍</span>
-            <input
-              type="text"
-              placeholder="Buscar pet, tutor ou serviço..."
-              className="w-full bg-surface text-body-md pl-9 pr-4 py-2 rounded-full border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-            />
-          </div>
-        </div>
+        {/* 2. Busca nos atendimentos da data selecionada */}
+        <BuscaAgendamentos />
 
         {/* 3. Área de Perfil */}
         <div className="flex items-center gap-3">
