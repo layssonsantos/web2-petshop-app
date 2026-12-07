@@ -53,6 +53,33 @@
       "observacoes": "Filhote 2 meses",
       "clienteDesde": "2026-11",
       "id": 6
+    },
+    {
+      "nome": "oi",
+      "especie": "cao",
+      "tutor": "luisa",
+      "telefone": "",
+      "observacoes": "",
+      "clienteDesde": "2026-12",
+      "id": 7
+    },
+    {
+      "nome": "oii",
+      "especie": "outro",
+      "tutor": "luisa",
+      "telefone": "",
+      "observacoes": "",
+      "clienteDesde": "2026-12",
+      "id": 8
+    },
+    {
+      "nome": "oiiii",
+      "especie": "gato",
+      "tutor": "luisa",
+      "telefone": "",
+      "observacoes": "",
+      "clienteDesde": "2026-12",
+      "id": 9
     }
   ],
   "agendamentos": [
@@ -165,6 +192,39 @@
       "observacoes": "Filhote 2 meses",
       "id": 10,
       "profissional": "Dra. Ana Silva"
+    },
+    {
+      "petId": 7,
+      "servico": "banho_tosa",
+      "data": "2026-12-07",
+      "horario": "05:25",
+      "status": "concluido",
+      "profissional": "Equipe banho e tosa",
+      "valor": 60,
+      "observacoes": "",
+      "id": 11
+    },
+    {
+      "petId": 8,
+      "servico": "consulta",
+      "data": "2026-12-07",
+      "horario": "05:45",
+      "status": "concluido",
+      "profissional": "Dra. Ana Silva",
+      "valor": 150,
+      "observacoes": "",
+      "id": 12
+    },
+    {
+      "petId": 9,
+      "servico": "banho_tosa",
+      "data": "2026-12-07",
+      "horario": "05:52",
+      "status": "concluido",
+      "profissional": "Equipe banho e tosa",
+      "valor": 60,
+      "observacoes": "",
+      "id": 13
     }
   ]
 }

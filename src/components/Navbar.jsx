@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { BuscaAgendamentos } from './BuscaAgendamentos';
+import { BotaoNotificacoes } from './BotaoNotificacoes';   
 
 // renderiza a barra superior comum do app
 export function Navbar() {
@@ -30,6 +31,7 @@ export function Navbar() {
 
         {/* 3. Área de Perfil */}
         <div className="flex items-center gap-3">
+          <BotaoNotificacoes />
           {/* Nome e Cargo: Oculto no Celular e Tablet (< 1024px) | Visível apenas no Desktop (lg:) */}
           <div className="text-right hidden lg:block">
             <p className="text-label-lg font-semibold text-on-surface">Dr. Ana Silva</p>
