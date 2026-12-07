@@ -1,12 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { StatusBadge } from '../components/StatusBadge';
+import { HistoricoAtendimentos } from '../components/HistoricoAtendimentos';
 import { buscarPet, listarAgendamentosDoPet } from '../services/api';
-import { ESPECIES, SERVICOS, dataDeHoje, formatarData, formatarValor } from '../services/constantes';
+import { ESPECIES, formatarValor } from '../services/constantes';
 
 export function FichaPet() {
     const { id } = useParams();
     const [ficha, setFicha] = useState(null);
+
+    const dialogo = useRef(null);
+    const campoLink = useRef(null);
+    const [mensagemCopia, setMensagemCopia] = useState('');
+    const linkFicha = window.location.origin + window.location.pathname;
+
+    function abrirCompartilhamento() {
+        setMensagemCopia('');
+        dialogo.current.showModal();
+        campoLink.current.select();
+    }
+
+    async function copiarLink() {
+        try {
+            await navigator.clipboard.writeText(linkFicha);
+            setMensagemCopia('Link copiado!');
+        } catch {
+            campoLink.current.focus();
+            campoLink.current.select();
+            setMensagemCopia('Copie o link selecionado pelo menu do navegador ou pelo teclado.');
+        }
+    }
 
     useEffect(() => {
         let ativa = true;
@@ -22,7 +44,6 @@ export function FichaPet() {
 
     const pet = ficha?.pet;
     const historico = ficha?.historico ?? [];
-    const hoje = dataDeHoje();
     const totalGasto = historico
         .filter((atendimento) => atendimento.status === 'concluido')
         .reduce((total, atendimento) => total + atendimento.valor, 0);
@@ -73,7 +94,7 @@ export function FichaPet() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-3">
-                            <button type="button"
+                            <button type="button" onClick={abrirCompartilhamento}
                                 className="border border-outline-variant bg-surface-container-lowest hover:bg-surface text-primary px-5 py-2.5 rounded-full text-label-lg font-semibold transition-colors flex items-center justify-center gap-2">
                                 <span className="material-icons text-lg">share</span>
                                 Compartilhar
@@ -86,34 +107,23 @@ export function FichaPet() {
                         </div>
                     </section>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] gap-4">
-                        <section
-                            className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 order-2 lg:order-1">
-                            <div className="flex items-center gap-2 mb-4">
-                                <span className="material-icons text-lg text-primary">schedule</span>
-                                <h2 className="text-title-md font-bold text-primary">Histórico de atendimentos</h2>
-                            </div>
+                    <dialog ref={dialogo} aria-labelledby="titulo-compartilhar"
+                        className="m-auto w-96 max-w-[90vw] rounded-lg border border-outline-variant bg-surface-container-lowest p-5 text-on-surface backdrop:bg-black/40">
+                        <h2 id="titulo-compartilhar" className="mb-3 text-title-md font-bold">Compartilhar ficha de {pet.nome}</h2>
+                        <label htmlFor="link-ficha" className="text-body-md">Link da ficha</label>
+                        <input id="link-ficha" ref={campoLink} readOnly value={linkFicha}
+                            className="mt-1 w-full rounded-sm border border-outline-variant p-2 text-body-md" />
+                        <p role="status" className="text-body-md">{mensagemCopia}</p>
+                        <div className="mt-4 flex justify-end gap-3">
+                            <button type="button" onClick={() => dialogo.current.close()}
+                                className="rounded-full border border-outline-variant px-4 py-2 text-primary">Fechar</button>
+                            <button type="button" onClick={copiarLink}
+                                className="rounded-full bg-primary px-4 py-2 text-on-primary">Copiar link</button>
+                        </div>
+                    </dialog>
 
-                            <div className="divide-y divide-outline-variant">
-                                {historico.map((atendimento) => {
-                                    const servico = SERVICOS[atendimento.servico];
-                                    return (
-                                        <article key={atendimento.id} className="py-4 flex items-center gap-4">
-                                            <div
-                                                className={`w-10 h-10 rounded-md ${servico.cor} flex items-center justify-center shrink-0`}>
-                                                <span className="material-icons text-xl">{servico.icone}</span>
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <h3 className="text-body-md font-bold text-on-surface">{servico.nome}</h3>
-                                                <p className="text-body-md text-on-surface-variant">{atendimento.data === hoje ? 'Hoje' : formatarData(atendimento.data)} às {atendimento.horario}
-                                                        {atendimento.servico === 'banho_tosa' ? ' · Equipe banho e tosa' : ' · Dra. Ana Silva'}</p>
-                                            </div>
-                                            <StatusBadge status={atendimento.status} />
-                                        </article>
-                                    );
-                                })}
-                            </div>
-                        </section>
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] gap-4">
+                        <HistoricoAtendimentos historico={historico} />
 
                         <aside className="flex flex-col gap-4 order-1 lg:order-2">
                             <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">

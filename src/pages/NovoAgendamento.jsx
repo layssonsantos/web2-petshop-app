@@ -84,11 +84,12 @@ export function NovoAgendamento() {
                 data: formulario.data,
                 horario: formulario.horario,
                 status: formulario.status,
+                profissional: SERVICOS[formulario.servico].profissional,
                 valor: SERVICOS[formulario.servico].valor,
                 observacoes,
             });
 
-            navigate('/');
+            navigate(petId ? `/pets/${petId}` : '/');
         } catch {
             setErro('Não foi possível salvar o agendamento. Confira se o servidor está rodando (npm run server).');
             setSalvando(false);

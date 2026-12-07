@@ -64,7 +64,8 @@
       "horario": "14:30",
       "status": "agendado",
       "valor": 60,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Equipe banho e tosa"
     },
     {
       "id": 2,
@@ -74,7 +75,8 @@
       "horario": "15:15",
       "status": "em_andamento",
       "valor": 150,
-      "observacoes": "Retorno da consulta anterior"
+      "observacoes": "Retorno da consulta anterior",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 3,
@@ -84,7 +86,8 @@
       "horario": "16:00",
       "status": "concluido",
       "valor": 90,
-      "observacoes": "Vacina V10"
+      "observacoes": "Vacina V10",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 4,
@@ -94,7 +97,8 @@
       "horario": "11:00",
       "status": "agendado",
       "valor": 90,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 5,
@@ -104,7 +108,8 @@
       "horario": "14:00",
       "status": "agendado",
       "valor": 150,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 6,
@@ -114,7 +119,8 @@
       "horario": "10:00",
       "status": "concluido",
       "valor": 90,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 7,
@@ -124,7 +130,8 @@
       "horario": "09:30",
       "status": "concluido",
       "valor": 150,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Dra. Ana Silva"
     },
     {
       "id": 8,
@@ -134,7 +141,8 @@
       "horario": "16:00",
       "status": "concluido",
       "valor": 60,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Equipe banho e tosa"
     },
     {
       "id": 9,
@@ -144,7 +152,8 @@
       "horario": "09:30",
       "status": "concluido",
       "valor": 60,
-      "observacoes": ""
+      "observacoes": "",
+      "profissional": "Equipe banho e tosa"
     },
     {
       "petId": 6,
@@ -154,7 +163,8 @@
       "status": "agendado",
       "valor": 90,
       "observacoes": "Filhote 2 meses",
-      "id": 10
+      "id": 10,
+      "profissional": "Dra. Ana Silva"
     }
   ]
 }
