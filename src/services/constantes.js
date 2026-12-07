@@ -3,18 +3,21 @@
 
 export const SERVICOS = {
     banho_tosa: {
+        profissional: 'Equipe banho e tosa',
         nome: 'Banho & Tosa',
         valor: 60,
         icone: 'water_drop',
         cor: 'bg-primary-container text-on-primary-container',
     },
     consulta: {
+        profissional: 'Dra. Ana Silva',
         nome: 'Consulta veterinária',
         valor: 150,
         icone: 'favorite',
         cor: 'bg-tertiary-container text-on-tertiary-container',
     },
     vacinacao: {
+        profissional: 'Dra. Ana Silva',
         nome: 'Vacinação',
         valor: 90,
         icone: 'verified_user',
